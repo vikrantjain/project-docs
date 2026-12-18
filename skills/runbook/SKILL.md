@@ -45,10 +45,9 @@ shape first.
    the system, it belongs beside that code; see the `code-comments` skill, rule 7. The reason a
    step was added belongs in the message of the commit that added it; see the `commit-message`
    skill, rule 2. Where the bug can still reach a follower, its symptom and fix go in
-   troubleshooting; see rule 19. A table of
-   the settings the system reads is looked up rather than followed. It belongs in the
-   configuration reference, or in the README where the project has none, and the prerequisites
-   link it; see the `config-doc` skill, rule 10.
+   troubleshooting; see rule 19. A table of the settings the system reads is looked up rather
+   than followed. It belongs in the configuration reference, or in the README where the project
+   has none, and the prerequisites link it; see the `config-doc` skill, rule 10.
 
 6. **Not the development environment, and not the platform.** A runbook is for operating the
    system. It is not for preparing a machine to develop it, or for running the platform it is
@@ -71,7 +70,7 @@ shape first.
    whether the step has already run, what its failure costs, or whether it can be skipped. Where
    a flow is long enough that its steps are grouped under headings, each heading names the
    outcome of its group by the same test. Add prose only where the step is non-obvious or
-   destructive. A runbook where every step carries a paragraph stops being followable.
+   destructive.
 
 9. **One block per path, pasted whole.** A command block is copy-pastable as it stands: no prose
    interleaved, no line the reader must edit or uncomment mid-paste. The one block the follower
@@ -101,33 +100,29 @@ shape first.
 13. **Never carry state in the reader's head.** A step that produces a value the follower needs
     later gives that value a name in the placeholder convention, and the later step refers to it
     by that name. Where the step is a command, its block assigns the value to that variable
-    itself, so the follower never copies it by hand. A produced value is the one placeholder
-    that does not belong in the prerequisites. The follower cannot supply it before the run, so
-    it is introduced at the step that produces it.
+    itself, so the follower never copies it by hand. A produced value is introduced at the step
+    that produces it, not in the prerequisites.
 
 14. **The top level is the list of flows the follower might come to run.** A follower arrives
     with a goal: restore a backup into a fresh environment, or rotate a signing key. Each goal
-    is one section, named after what it achieves. Name it as the outcome the follower reaches,
-    not as the subject the section covers: "Rotate the signing key", not "Key rotation". A
-    section named after machinery, such as "Start the services" or
-    "Call the token endpoint", is a step inside a flow rather than a top-level section. Where
-    two flows drive the same services in different sequences, they are two sections, and the
-    runbook says which one a first-time follower should run.
+    is one section, named as the outcome the follower reaches rather than the subject it covers:
+    "Rotate the signing key", not "Key rotation". A section named after machinery, such as
+    "Start the services" or "Call the token endpoint", is a step inside a flow rather than a
+    top-level section. Where two flows drive the same services in different sequences, they are
+    two sections, and the runbook says which one a first-time follower should run.
 
 15. **Open each flow section with what the follower needs before starting it.** Name what the
     flow achieves, what must already have run, and the observable end state that proves it
     worked. Say whether the section can be re-run: the follower assumes repeating it is safe,
     so where the operation makes that false, the opening lines say so. Say where to resume if
-    it fails partway, or point at teardown: a follower stranded halfway has resources
-    half-created and needs to know whether to fix and resume or start again. Link the setup
-    section for the preconditions instead of repeating its steps. A follower must be able to
-    pick their section from these lines without reading the steps under any of them.
+    it fails partway, or point at teardown. Link the setup section for the preconditions
+    instead of repeating its steps. A follower must be able to pick their section from these
+    lines without reading the steps under any of them.
 
 16. **Two ways to run one flow are two paths inside that flow's section.** A browser path, a
     terminal path and a pipeline invocation that reach the same end state go under headings
-    saying when to use each, within the section for the flow they all perform. Splitting them
-    at the top level makes the follower reconcile two sections to answer one question. Within a
-    path, do not braid the alternatives back together with conditional asides.
+    saying when to use each, within the section for the flow they all perform. Within a path,
+    do not braid the alternatives back together with conditional asides.
 
 17. **Write the shared setup once, ahead of the flows.** One section before them carries what
     every flow needs: the services running, the seeded data, the trust configuration. It starts
@@ -138,15 +133,14 @@ shape first.
 18. **Keep the runbook in one file unless its owner decides to split it.** One document needs no
     index and no cross-file links, so it is the default however many flows it holds. Where the
     flows have stopped fitting one read-through, propose the split and name the files it would
-    produce. The split is proposed, never assumed.
+    produce.
 
     A split runbook lives in one `runbook/` folder, and no part of it lives outside: one file per
     flow that can be run on its own, one for the shared setup, one for teardown, and `index.md`
     as the only entry point. The index gives each flow its one-line statement of what it achieves
     and when to run it, and links it. Nothing the follower executes lives in the index. Each flow
-    file links its prerequisites rather than copying them. Do not split finer than a flow. A file
-    per service or per step scatters one procedure across the tree and puts the follower back to
-    guessing which file to open.
+    file links its prerequisites rather than copying them. Do not split finer than a flow, such
+    as a file per service or per step.
 
 19. **Troubleshooting is a section, not a scattering.** One at the end, or one per section when
     the runbook is long. Each entry is a symptom the follower can observe, then the fix. Rule 5
@@ -160,11 +154,9 @@ shape first.
 
 1. Read only the opening lines and the section headings. From those alone, say what the runbook
    gets you and which section you would open for each thing the system can do. A heading that
-   names machinery rather than an outcome is the finding, and so are two headings that reach the
-   same outcome by different means. A heading naming a topic rather than an outcome is the same
-   finding: "Key rotation" names a subject, "Rotate the signing key" names what the follower
-   gets. Where two flows drive the same services in different sequences, check that the
-   runbook says which one a first-time follower runs.
+   names machinery or a topic rather than an outcome is the finding, and so are two headings
+   that reach the same outcome by different means. Where two flows drive the same services in
+   different sequences, check that the runbook says which one a first-time follower runs.
 2. Read each flow section's opening lines. They name what the flow achieves, what must already
    have run, and the end state that proves it worked; a missing one of those is the finding.
    Where the section cannot be re-run, or where a failure partway needs a named resume point,
@@ -194,12 +186,8 @@ shape first.
    nothing is non-obvious or destructive is the finding.
 9. Check that every destructive or irreversible step is marked and says what it destroys.
    Teardown is included.
-10. Cut anything explaining the system rather than instructing the reader. That is rule 5, the
-    scope rule. It is not relocated unless it exists nowhere else. Its destination is the
-    architecture document, or, where it explains one block of code, a comment beside that code.
-    A table of settings moves to the configuration reference, or to the README where the
-    project has none, and the prerequisites link it. A note on why a step was added is cut, and
-    rule 5 says where its parts go.
+10. Cut anything explaining the system rather than instructing the reader, and send each part
+    where rule 5 says. Relocate a part only where it exists nowhere else.
 11. Cut developer environment setup, platform steps by rule 6's test, and any block that
     reproduces a script the project already ships. Replace the reproduced block with the path
     and the invocation.
