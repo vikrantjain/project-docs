@@ -50,10 +50,13 @@ shape first.
    configuration reference, or in the README where the project has none, and the prerequisites
    link it; see the `config-doc` skill, rule 10.
 
-6. **Not the development environment.** A runbook is for operating the system, not for preparing
-   a machine to develop it. Installing a language toolchain, an IDE, editor settings or commit
-   hooks belongs in a contributing guide. The prerequisites name the tool and the version the
-   follower needs and link to its install instructions; they do not teach the install.
+6. **Not the development environment, and not the platform.** A runbook is for operating the
+   system. It is not for preparing a machine to develop it, or for running the platform it is
+   deployed onto, such as a service mesh. Installing a language toolchain, an IDE, editor
+   settings or commit hooks belongs in a contributing guide. A platform step is one that would
+   stay the same with another system in this one's place. The prerequisites name each tool or
+   platform the follower needs, with its version, and link its instructions; they do not teach
+   it. The steps that configure this system on the platform stay.
 
 7. **Split from the README once the procedure outgrows a skim.** A small project's README
    quickstart is its setup runbook. A second copy is the one that goes stale. Move the steps out
@@ -197,8 +200,9 @@ shape first.
     A table of settings moves to the configuration reference, or to the README where the
     project has none, and the prerequisites link it. A note on why a step was added is cut, and
     rule 5 says where its parts go.
-11. Cut developer environment setup, and cut any block that reproduces a script the project
-    already ships. Replace the reproduced block with the path and the invocation.
+11. Cut developer environment setup, platform steps by rule 6's test, and any block that
+    reproduces a script the project already ships. Replace the reproduced block with the path
+    and the invocation.
 12. Check that setup every flow needs sits in one section ahead of the flows, that it starts from
     an environment carrying nothing but the prerequisites, and that setup only one flow needs
     sits inside that flow.
